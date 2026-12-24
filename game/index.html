@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saltline Atlas — an open-world courier atlas</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #10222b; overflow: hidden; }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center;
+           background: radial-gradient(120% 90% at 50% 10%, #1d3d4a 0%, #10222b 70%); }
+  canvas#game { display: block; box-shadow: 0 18px 60px rgba(0,0,0,.55); border-radius: 6px;
+                background: #7fb069; cursor: crosshair; }
+  #fallback { color: #f4ead5; font: 16px/1.5 Georgia, serif; max-width: 34em; padding: 2em; display: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="fallback">Saltline Atlas needs a desktop browser with canvas and JavaScript.
+    Open this page in Chrome, then walk with WASD, ride with E, and unfold the atlas with M.</div>
+</div>
+<script>
+  if (!window.CanvasRenderingContext2D) document.getElementById('fallback').style.display = 'block';
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
